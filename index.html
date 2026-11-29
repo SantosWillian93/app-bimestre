@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1d27">
+  <title>Bimestre • Nerdices & Listas</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho fixo -->
+  <header class="app-header">
+    <div class="header-top">
+      <h1>🍿 Cine Listas</h1>
+      <div class="user-switch">
+        <span>Postando como:</span>
+        <select id="currentUser"></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="app-content">
+    
+    <!-- Formulário rápido de adição -->
+    <section class="add-card">
+      <div class="form-row autocomplete-wrapper">
+        <input type="text" id="itemTitle" placeholder="Digite o nome para buscar capa e ano..." autocomplete="off">
+        <select id="itemCategory">
+          <option value="Anime">Anime</option>
+          <option value="Série">Série</option>
+          <option value="Filme">Filme</option>
+          <option value="Desenho">Desenho</option>
+        </select>
+        <!-- Lista suspensa de recomendações ao digitar -->
+        <div id="suggestionsBox" class="suggestions-dropdown hidden"></div>
+      </div>
+      
+      <!-- Preview discreto quando um item é selecionado na busca -->
+      <div id="selectedPreview" class="selected-preview hidden"></div>
+
+      <div class="form-row">
+        <input type="text" id="itemNote" placeholder="Comentário curto, nota ou curiosidade...">
+        <button id="btnAdd">+ Add</button>
+      </div>
+    </section>
+
+    <!-- Cabeçalho da seção + Filtro por Perfil -->
+    <div class="section-header-row">
+      <h2 id="tabTitle" class="section-heading">🎯 Quero Assistir</h2>
+      <div id="profileFilterBar" class="profile-filter-bar"></div>
+    </div>
+
+    <!-- Lista onde os cards aparecem -->
+    <div id="cardsList" class="cards-container"></div>
+
+  </main>
+
+  <!-- Barra de Navegação Inferior -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="watchlist">
+      <span class="icon">🎯</span>
+      <span>Quero Ver</span>
+    </button>
+    <button class="nav-btn" data-tab="watched">
+      <span class="icon">✅</span>
+      <span>Assistidos</span>
+    </button>
+    <button class="nav-btn" data-tab="recs">
+      <span class="icon">💡</span>
+      <span>Indicações</span>
+    </button>
+    <button class="nav-btn" data-tab="trivia">
+      <span class="icon">🧠</span>
+      <span>Curiosidades</span>
+    </button>
+  </nav>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
